@@ -1,6 +1,6 @@
 // 저장된 레시피 목록 화면. SPEC.md 2-10: 재료 검색, 필터 칩, 정렬, 상태 표시(생성 대기중/실패).
 import { getAllRecipes, deleteRecipe } from "../db.js";
-import { retryRecipe } from "../recipeConvert.js";
+import { retryRecipe, recoverStalePendingRecipes } from "../recipeConvert.js";
 import { escapeHtml } from "../htmlUtil.js";
 import { PLATFORM_LABEL } from "../platformLabel.js";
 import { flowerIcon } from "../icons.js";
@@ -115,6 +115,7 @@ export async function renderRecipes(container) {
   window.addEventListener("hashchange", () => clearInterval(pollTimer), { once: true });
 
   async function refresh() {
+    await recoverStalePendingRecipes();
     const all = await getAllRecipes();
     const searchText = searchInput.value.trim().toLowerCase();
     const filtered = all.filter((r) => matchesFilters(r, { searchText, activeChips: state.activeChips }));
