@@ -129,7 +129,7 @@ export async function sendToConvert(input, onStatus) {
     stepGroups: [],
   });
 
-  onStatus?.("레시피를 만들고 있어요... 완료되기 전까지 이 화면을 벗어나지 마세요(다른 앱으로 가면 중간에 멈출 수 있어요).");
+  onStatus?.("레시피를 만들고 있어요... 이 앱 안의 다른 탭은 눌러도 괜찮지만, 완료되기 전에 다른 앱으로 넘어가거나 화면을 끄면 멈출 수 있어요.");
 
   try {
     const ai = await generateRecipeFromSource({ apiKey, source });
